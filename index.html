@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Разделите счёт на компанию с чаевыми и точностью до копейки.">
+  <title>Делим счёт</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <main class="layout">
+    <header class="intro">
+      <div class="mark" aria-hidden="true"><span></span><span></span></div>
+      <h1>Делим счёт<span>.</span></h1>
+      <p>Посчитайте, кто сколько платит, и отправьте итог в общий чат.</p>
+    </header>
+
+    <div class="calculator">
+      <form class="inputs" id="calculator" autocomplete="off">
+        <div class="section-header">
+          <h2>Параметры счёта</h2>
+          <button type="reset" class="reset">Сбросить</button>
+        </div>
+
+        <div class="field">
+          <label for="bill">Сумма счёта</label>
+          <div class="money-input">
+            <input id="bill" name="bill" type="text" inputmode="decimal" value="2400" maxlength="14" aria-describedby="bill-error" required>
+            <span aria-hidden="true">₽</span>
+          </div>
+          <p class="error" id="bill-error" hidden>Введите сумму от 0,01 до 1 000 000 ₽.</p>
+        </div>
+
+        <div class="field">
+          <label for="people">Сколько человек</label>
+          <div class="stepper">
+            <button type="button" id="decrement" aria-label="На одного человека меньше">−</button>
+            <input id="people" name="people" type="text" inputmode="numeric" value="4" maxlength="3" aria-describedby="people-error" required>
+            <button type="button" id="increment" aria-label="На одного человека больше">+</button>
+          </div>
+          <p class="error" id="people-error" hidden>Введите целое число от 1 до 100.</p>
+        </div>
+
+        <div class="field">
+          <label for="tip">Чаевые</label>
+          <div class="tip-controls">
+            <div class="presets" role="group" aria-label="Выбрать процент чаевых">
+              <button type="button" data-tip="0">0%</button>
+              <button type="button" data-tip="5">5%</button>
+              <button type="button" data-tip="10">10%</button>
+              <button type="button" data-tip="15">15%</button>
+            </div>
+            <div class="tip-input">
+              <input id="tip" name="tip" type="text" inputmode="decimal" value="0" maxlength="6" aria-describedby="tip-error" required>
+              <span aria-hidden="true">%</span>
+            </div>
+          </div>
+          <p class="error" id="tip-error" hidden>Введите процент от 0 до 100, до двух знаков после запятой.</p>
+        </div>
+      </form>
+
+      <section class="result" aria-labelledby="result-title">
+        <h2 id="result-title">К оплате</h2>
+        <div class="result-values" aria-live="polite" aria-atomic="true">
+          <div class="total" id="total">2 400 ₽</div>
+          <dl class="breakdown">
+            <div><dt>Сумма счёта</dt><dd id="base">2 400 ₽</dd></div>
+            <div><dt>Чаевые</dt><dd id="tip-total">0 ₽</dd></div>
+          </dl>
+          <div class="shares">
+            <p class="share-label" id="share-label">На человека</p>
+            <p class="share-value" id="share">600 ₽</p>
+            <p class="remainder" id="remainder" hidden></p>
+          </div>
+        </div>
+        <button type="button" class="copy" id="copy">Скопировать расчёт</button>
+        <p class="copy-status" id="copy-status" role="status" hidden></p>
+        <textarea id="copy-manually" aria-label="Текст расчёта для копирования" rows="4" readonly hidden></textarea>
+      </section>
+    </div>
+    <noscript><p class="noscript">Включите JavaScript в браузере, чтобы пользоваться калькулятором.</p></noscript>
+  </main>
+</body>
+</html>
